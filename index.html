@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com;">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="format-detection" content="telephone=no">
+    <title>住宅装修设计需求调查表</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background-color: #f5f7fa;
+            color: #2c3e50;
+            line-height: 1.6;
+            padding: 15px;
+            padding-bottom: 100px;
+        }
+        
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+        }
+        
+        .header h1 {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .header .subtitle {
+            font-size: 12px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        .intro {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .intro p {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .intro .highlight {
+            font-weight: bold;
+            color: #2980b9;
+        }
+        
+        .fill-info {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 12px;
+            background: #fafafa;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .fill-info input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            margin: 5px;
+            width: 140px;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .subsection {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .subsection-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            vertical-align: top;
+            font-size: 12px;
+        }
+        
+        .label {
+            font-weight: bold;
+            color: #34495e;
+            width: 28%;
+            min-width: 80px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        
+        .checkbox-item {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 8px;
+            white-space: nowrap;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        .checkbox-item:active {
+            background: #e0e0e0;
+        }
+        
+        .checkbox-item input {
+            margin-right: 4px;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+        
+        input[type="text"] {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+            width: 100%;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 13px;
+            min-height: 60px;
+            resize: vertical;
+        }
+        
+        .thank-you {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+        }
+        
+        .thank-you .main {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+        
+        .signature {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .signature-table {
+            width: 100%;
+        }
+        
+        .signature-table td {
+            width: 50%;
+            padding: 8px;
+            border: none;
+        }
+        
+        .signature-table .label {
+            font-weight: bold;
+            color: #34495e;
+            width: auto;
+        }
+        
+        .bottom-actions {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 12px 15px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 8px;
+            z-index: 1000;
+        }
+        
+        .bottom-actions .btn {
+            flex: 1;
+            padding: 10px 15px;
+            font-size: 13px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            .section {
+                page-break-inside: avoid;
+            }
+            .bottom-actions {
+                display: none !important;
+            }
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        
+        .btn:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .required-mark {
+            color: #e74c3c;
+            margin-left: 3px;
+        }
+        
+        .inline-input {
+            display: inline-block;
+            width: 40px;
+            text-align: center;
+            padding: 4px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+            margin: 0 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>住宅装修设计需求调查表</h1>
+            <div class="subtitle">Interior Design Requirements Survey Form</div>
+        </div>
+        
+        <div class="intro">
+            <p><span class="highlight">尊敬的客户:</span></p>
+            <p>您好!为给您打造理想的家居空间,提供更贴合您需求的设计方案,烦请您抽出宝贵时间填写这份调查表。设计师将认真阅览并梳理,如遇不确定选项,可放空不填,待设计师做进一步引导了解。</p>
+            <p><span class="highlight">我们会对您填写的信息保密,请您放心。</span></p>
+        </div>
+        
+        <div class="fill-info">
+            <label>填写日期: <input type="text" placeholder="如:2026年03月28日"></label>
+            <label style="margin-top: 8px; display: block;">联系电话: <input type="text" placeholder="请填写联系电话"></label>
+        </div>
+        
+        <form id="surveyForm">
+            <div class="section">
+                <div class="section-title">01 基础信息 / Basic Information</div>
+                <table>
+                    <tbody>
+                        <tr><td class="label">业主姓名<span class="required-mark">*</span></td><td><input type="text" placeholder="请填写您的姓名"></td></tr>
+                        <tr><td class="label">联系电话<span class="required-mark">*</span></td><td><input type="text" placeholder="请填写手机号码"></td></tr>
+                        <tr><td class="label">新居地址</td><td><input type="text" placeholder="请填写详细地址"></td></tr>
+                        <tr><td class="label">房屋类型</td><td>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox" name="houseType"> 普通住宅</label>
+                                <label class="checkbox-item"><input type="checkbox" name="houseType"> 大平层</label>
+                                <label class="checkbox-item"><input type="checkbox" name="houseType"> 豪宅/别墅</label>
+                                <label class="checkbox-item"><input type="checkbox" name="houseType"> 商住公寓</label>
+                            </div>
+                        </td></tr>
+                        <tr><td class="label">建筑面积</td><td><input type="text" placeholder="如:120㎡ 套内面积:95㎡"></td></tr>
+                        <tr><td class="label">户型结构</td><td>
+                            室<input type="text" class="inline-input">厅<input type="text" class="inline-input">卫<input type="text" class="inline-input">厨<input type="text" class="inline-input">阳台<input type="text" class="inline-input">
+                        </td></tr>
+                        <tr><td class="label">期待入住日期</td><td><input type="text" placeholder="如:2026年12月"></td></tr>
+                        <tr><td class="label">房屋交付性质</td><td>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox" name="deliveryType"> 精装房</label>
+                                <label class="checkbox-item"><input type="checkbox" name="deliveryType"> 毛坯房</label>
+                                <label class="checkbox-item"><input type="checkbox" name="deliveryType"> 旧房改造</label>
+                                <label class="checkbox-item"><input type="checkbox" name="deliveryType"> 节能型被动房</label>
+                            </div>
+                        </td></tr>
+                        <tr><td class="label">居住性质</td><td>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox" name="liveType"> 刚需首房</label>
+                                <label class="checkbox-item"><input type="checkbox" name="liveType"> 改善房</label>
+                                <label class="checkbox-item"><input type="checkbox" name="liveType"> 度假房</label>
+                            </div>
+                        </td></tr>
+                        <tr><td class="label">住宅使用方式</td><td>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox" name="usageType"> 常年居住</label>
+                                <label class="checkbox-item"><input type="checkbox" name="usageType"> 度假居住</label>
+                                <label class="checkbox-item"><input type="checkbox" name="usageType"> 投资、搁置、出租</label>
+                            </div>
+                        </td></tr>
+                        <tr><td class="label">业主职业</td><td>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox" name="profession"> 经商</label>
+                                <label class="checkbox-item"><input type="checkbox" name="profession"> 公务员</label>
+                                <label class="checkbox-item"><input type="checkbox" name="profession"> 私营企业公司</label>
+                                <label class="checkbox-item"><input type="checkbox" name="profession"> 医生</label>
+                                <label class="checkbox-item"><input type="checkbox" name="profession"> 教师</label>
+                                <label class="checkbox-item"><input type="checkbox" name="profession"> 艺术从业者</label>
+                                <label class="checkbox-item"><input type="checkbox" name="profession"> 自由职业者</label>
+                            </div>
+                        </td></tr>
+                        <tr><td class="label">居住成员</td><td>
+                            成人<input type="text" class="inline-input">人 儿童<input type="text" class="inline-input">人 老人<input type="text" class="inline-input">人 宠物<input type="text" class="inline-input"> 保姆<input type="text" class="inline-input">人
+                        </td></tr>
+                        <tr><td class="label">装修总预算</td><td><input type="text" placeholder="如:30万元(硬装20万,软装8万,电器2万)"></td></tr>
+                        <tr><td class="label">特殊需求</td><td>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox" name="specialNeeds"> 无障碍设计</label>
+                                <label class="checkbox-item"><input type="checkbox" name="specialNeeds"> 全屋智能</label>
+                                <label class="checkbox-item"><input type="checkbox" name="specialNeeds"> 环保健康</label>
+                                <label class="checkbox-item"><input type="checkbox" name="specialNeeds"> 适老化设计</label>
+                            </div>
+                        </td></tr>
+                        <tr><td class="label">设计师偏好</td><td>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox" name="designerPref"> 自由发挥</label>
+                                <label class="checkbox-item"><input type="checkbox" name="designerPref"> 需要参考案例</label>
+                                <label class="checkbox-item"><input type="checkbox" name="designerPref"> 有明确想法,详见备注</label>
+                            </div>
+                        </td></tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">02 整体风格与偏好 / Style Preference</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">风格倾向(可多选)</div>
+                    <table>
+                        <tbody>
+                            <tr><td class="label">简约系</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="styleMinimalist"> 现代简约</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="styleMinimalist"> 轻奢极简</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="styleMinimalist"> 北欧风</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="styleMinimalist"> 日式侘寂</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">经典系</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="styleClassic"> 新中式</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="styleClassic"> 中式古典</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="styleClassic"> 美式经典</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="styleClassic"> 法式浪漫</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">时尚系</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="styleFashion"> 意式轻奢</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="styleFashion"> 奶油风</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="styleFashion"> 工业风</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="styleFashion"> 现代复古</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">自然系</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="styleNatural"> 原木自然</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="styleNatural"> 地中海风</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="styleNatural"> 森系</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="styleNatural"> 田园风</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">其他</td><td><input type="text" placeholder="其他风格请注明"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">色调偏好 / Color Preference</div>
+                    <table>
+                        <tbody>
+                            <tr><td class="label">主色调</td><td><input type="text" placeholder="如:白色、米色、灰色等"></td></tr>
+                            <tr><td class="label">点缀色</td><td><input type="text" placeholder="如:蓝色、绿色、橙色等"></td></tr>
+                        </tbody>
+                    </table>
+                    <div style="margin-top: 10px; font-size: 12px;">色温选择: 
+                        <label class="checkbox-item"><input type="checkbox" name="colorTemp"> 暖色调(2700-3000K)</label>
+                        <label class="checkbox-item"><input type="checkbox" name="colorTemp"> 中性色调(4000K)</label>
+                        <label class="checkbox-item"><input type="checkbox" name="colorTemp"> 冷色调(5000K+)</label>
+                        <label class="checkbox-item"><input type="checkbox" name="colorTemp"> 可调光</label>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">材料偏好 / Material Preference</div>
+                    <table>
+                        <tbody>
+                            <tr><td class="label">地面材料</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="floorMaterial"> 实木地板</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="floorMaterial"> 复合地板</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="floorMaterial"> 瓷砖</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="floorMaterial"> 大理石/石材</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="floorMaterial"> 微水泥</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">墙面材料</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="wallMaterial"> 乳胶漆</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="wallMaterial"> 壁纸/壁布</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="wallMaterial"> 艺术涂料</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="wallMaterial"> 木饰面</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="wallMaterial"> 石材护墙板</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">收纳理念</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="storagePhilosophy"> 隐蔽式收纳(整洁优先)</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="storagePhilosophy"> 展示型收纳(美观优先)</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="storagePhilosophy"> 混合式收纳</label>
+                                </div>
+                            </td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">03 空间功能需求 / Space Requirements</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">玄关 / Entrance hall</div>
+                    <table>
+                        <tbody>
+                            <tr><td class="label">入户功能</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="entranceFunction"> 明装全身镜</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="entranceFunction"> 收纳全身镜</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="entranceFunction"> 开放式挂钩</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="entranceFunction"> 少量衣帽柜</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="entranceFunction"> 临时置物台面</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="entranceFunction"> 雨伞收纳</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">入户门更换</td><td>
+                                <label class="checkbox-item"><input type="checkbox" name="entranceDoor"> 是</label>
+                                <label class="checkbox-item"><input type="checkbox" name="entranceDoor"> 否</label>
+                            </td></tr>
+                            <tr><td class="label">特殊需求</td><td><textarea placeholder="请填写玄关区域的其他特殊需求"></textarea></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">客厅 / Living Room</div>
+                    <table>
+                        <tbody>
+                            <tr><td class="label">核心功能</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="livingFunction"> 会客接待</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="livingFunction"> 家庭休闲</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="livingFunction"> 影音娱乐</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="livingFunction"> 阅读办公</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="livingFunction"> 品酒</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">电视系统</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="livingTV"> 85"+大屏电视</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="livingTV"> 激光电视</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="livingTV"> 投影+幕布</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="livingTV"> 隐形升降</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="livingTV"> 不需要</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">沙发组合</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="livingSofa"> 三人位+单椅</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="livingSofa"> L型组合</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="livingSofa"> 自由组合</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="livingSofa"> 独立沙发床</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="livingSofa"> 定制</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">特殊需求</td><td><textarea placeholder="请填写客厅区域的其他特殊需求"></textarea></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">餐厅 / Dining Room</div>
+                    <table>
+                        <tbody>
+                            <tr><td class="label">用餐习惯</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="diningHabit"> 中厨</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="diningHabit"> 西厨</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="diningHabit"> 中西厨</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="diningHabit"> 岛台</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="diningHabit"> 水吧台</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">日常人数</td><td>日常<input type="text" class="inline-input">人 聚会最多<input type="text" class="inline-input">人</td></tr>
+                            <tr><td class="label">餐桌形式</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="diningTable"> 圆桌</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="diningTable"> 长桌</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="diningTable"> 方桌</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="diningTable"> 可折叠</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="diningTable"> 岛台一体</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">特殊需求</td><td><textarea placeholder="请填写餐厅区域的其他特殊需求"></textarea></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">主卧 / Master Bedroom</div>
+                    <table>
+                        <tbody>
+                            <tr><td class="label">核心功能</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="masterFunction"> 舒适睡眠</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="masterFunction"> 阅读角</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="masterFunction"> 梳妆区</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="masterFunction"> 居家办公</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="masterFunction"> 影音休闲</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">床铺配置</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="masterBed"> 1.5m双人床</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="masterBed"> 1.8m双人床</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="masterBed"> 2.0m双人床</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="masterBed"> 双床</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="masterBed"> 榻榻米</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">衣帽系统</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="masterCloset"> 入墙衣柜</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="masterCloset"> 独立衣帽间</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="masterCloset"> 开放挂衣区</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="masterCloset"> 梳妆台一体</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">特殊需求</td><td><textarea placeholder="请填写主卧区域的其他特殊需求"></textarea></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">次卧/客房/儿童房</div>
+                    <table>
+                        <tbody>
+                            <tr><td class="label">空间定位</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="guestPosition"> 次卧</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="guestPosition"> 儿童房</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="guestPosition"> 长辈房</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="guestPosition"> 书房</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="guestPosition"> 客房</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">床铺配置</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="guestBed"> 1.2m床</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="guestBed"> 1.5m床</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="guestBed"> 上下铺</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="guestBed"> 榻榻米</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="guestBed"> 折叠床</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">特殊需求</td><td><textarea placeholder="请填写次卧/客房区域的其他特殊需求"></textarea></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">厨房 / Kitchen</div>
+                    <table>
+                        <tbody>
+                            <tr><td class="label">使用频率</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="kitchenFrequency"> 每日多次</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="kitchenFrequency"> 每日一次</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="kitchenFrequency"> 偶尔烹饪</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="kitchenFrequency"> 很少使用</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">厨房形式</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="kitchenType"> 封闭式厨房</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="kitchenType"> 半封闭</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="kitchenType"> 开放式厨房</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="kitchenType"> 餐厨一体</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">布局形式</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="kitchenLayout"> 一字型</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="kitchenLayout"> L型</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="kitchenLayout"> U型</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="kitchenLayout"> 带中岛</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">常用电器</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="kitchenAppliances"> 烤箱</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="kitchenAppliances"> 蒸箱</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="kitchenAppliances"> 冰箱</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="kitchenAppliances"> 消毒柜</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="kitchenAppliances"> 洗碗机</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="kitchenAppliances"> 集成灶</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">特殊需求</td><td><textarea placeholder="请填写厨房区域的其他特殊需求"></textarea></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">卫生间 / Bathroom</div>
+                    <table>
+                        <tbody>
+                            <tr><td class="label">给排水形式</td><td>
+                                <label class="checkbox-item"><input type="checkbox" name="bathroomDrainage"> 入墙式</label>
+                                <label class="checkbox-item"><input type="checkbox" name="bathroomDrainage"> 传统式</label>
+                            </td></tr>
+                            <tr><td class="label">台盆形式</td><td>
+                                <label class="checkbox-item"><input type="checkbox" name="bathroomBasin"> 现场制作</label>
+                                <label class="checkbox-item"><input type="checkbox" name="bathroomBasin"> 定制类</label>
+                                <label class="checkbox-item"><input type="checkbox" name="bathroomBasin"> 成品采购</label>
+                            </td></tr>
+                            <tr><td class="label">浴缸/淋浴</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="bathroomShower"> 要浴缸</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="bathroomShower"> 只要淋浴</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="bathroomShower"> 干湿分离</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">特殊需求</td><td><textarea placeholder="请填写卫生间区域的其他特殊需求"></textarea></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">书房/家庭办公室</div>
+                    <table>
+                        <tbody>
+                            <tr><td class="label">使用场景</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="studyUsage"> 居家办公</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="studyUsage"> 阅读</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="studyUsage"> 学习</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="studyUsage"> 兼顾客房</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">桌椅配置</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="studyDesk"> 大书桌</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="studyDesk"> L型办公桌</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="studyDesk"> 人体工学椅</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="studyDesk"> 定制</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">特殊需求</td><td><textarea placeholder="请填写书房区域的其他特殊需求"></textarea></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">阳台/露台</div>
+                    <table>
+                        <tbody>
+                            <tr><td class="label">主要用途</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="balconyUsage"> 晾晒区</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="balconyUsage"> 休闲景观</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="balconyUsage"> 种植花园</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="balconyUsage"> 储物空间</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="balconyUsage"> 洗衣区</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">洗衣机形式</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="balconyWasher"> 洗衣机(传统)</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="balconyWasher"> 烘干机</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="balconyWasher"> 壁挂洗衣机</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">特殊需求</td><td><textarea placeholder="请填写阳台区域的其他特殊需求"></textarea></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">04 家居设备与家电 / Home Equipment</div>
+                <table>
+                    <tbody>
+                        <tr><td class="label">设备需求</td><td>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox" name="homeEquipment"> 中央空调</label>
+                                <label class="checkbox-item"><input type="checkbox" name="homeEquipment"> 新风系统</label>
+                                <label class="checkbox-item"><input type="checkbox" name="homeEquipment"> 全屋净水</label>
+                                <label class="checkbox-item"><input type="checkbox" name="homeEquipment"> 音响系统</label>
+                                <label class="checkbox-item"><input type="checkbox" name="homeEquipment"> 全屋智能</label>
+                                <label class="checkbox-item"><input type="checkbox" name="homeEquipment"> 安防系统</label>
+                            </div>
+                        </td></tr>
+                        <tr><td class="label">热水器形式</td><td>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox" name="waterHeater"> 电热水器(储水式)</label>
+                                <label class="checkbox-item"><input type="checkbox" name="waterHeater"> 电热水器(即热式)</label>
+                                <label class="checkbox-item"><input type="checkbox" name="waterHeater"> 燃气热水器</label>
+                                <label class="checkbox-item"><input type="checkbox" name="waterHeater"> 空气能热水器</label>
+                            </div>
+                        </td></tr>
+                        <tr><td class="label">施工配合度</td><td>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox" name="constructionCooperation"> 时间精力有限,微信电话沟通</label>
+                                <label class="checkbox-item"><input type="checkbox" name="constructionCooperation"> 希望委托设计方管理</label>
+                                <label class="checkbox-item"><input type="checkbox" name="constructionCooperation"> 亲自参与管理</label>
+                            </div>
+                        </td></tr>
+                        <tr><td class="label">原始户型看法</td><td><textarea placeholder="请填写对原始户型的看法和建议"></textarea></td></tr>
+                    </tbody>
+                </table>
+                
+                <div class="subsection">
+                    <div class="subsection-title">个性需求 / Individual needs</div>
+                    <table>
+                        <tbody>
+                            <tr><td class="label">喜欢的陈设物品</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="favoriteItems"> 原创艺术品</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="favoriteItems"> 网红类装饰</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="favoriteItems"> DIY物品</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="favoriteItems"> 文玩旧物,个人收藏</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">饮品喜好</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="beverage"> 功夫茶</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="beverage"> 手工咖啡</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="beverage"> 洋酒、红酒</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">特殊工艺</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="specialCraft"> 墙面顶面找平找方</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="specialCraft"> 嵌入式暗踢脚</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="specialCraft"> 极简门、隐形门</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="specialCraft"> 无边框射灯</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="specialCraft"> 条形出风口</label>
+                                </div>
+                            </td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">家务习惯 / Housework Habits</div>
+                    <div style="margin-bottom: 10px; font-size: 12px;">清洁工具: 
+                        <label class="checkbox-item"><input type="checkbox" name="cleaningTools"> 扫把/拖把</label>
+                        <label class="checkbox-item"><input type="checkbox" name="cleaningTools"> 吸尘器</label>
+                        <label class="checkbox-item"><input type="checkbox" name="cleaningTools"> 扫地机器人</label>
+                        <label class="checkbox-item"><input type="checkbox" name="cleaningTools"> 拖地机器人</label>
+                        <label class="checkbox-item"><input type="checkbox" name="cleaningTools"> 电动拖把</label>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">老年人设施 / Elderly Facilities</div>
+                    <div style="font-size: 12px;">是否考虑老年人设施需求: 
+                        <label class="checkbox-item"><input type="checkbox" name="elderlyFacilities"> 是</label>
+                        <label class="checkbox-item"><input type="checkbox" name="elderlyFacilities"> 否</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">05 智能化与设备系统 / Smart Home Systems</div>
+                <table>
+                    <tbody>
+                        <tr><td class="label">智能等级</td><td>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox" name="smartLevel"> 全屋智能</label>
+                                <label class="checkbox-item"><input type="checkbox" name="smartLevel"> 部分智能</label>
+                                <label class="checkbox-item"><input type="checkbox" name="smartLevel"> 不需要</label>
+                                <label class="checkbox-item"><input type="checkbox" name="smartLevel"> 预留扩展</label>
+                            </div>
+                        </td></tr>
+                        <tr><td class="label">控制系统</td><td>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox" name="controlSystem"> 智能音箱</label>
+                                <label class="checkbox-item"><input type="checkbox" name="controlSystem"> 智能面板</label>
+                                <label class="checkbox-item"><input type="checkbox" name="controlSystem"> 手机APP</label>
+                                <label class="checkbox-item"><input type="checkbox" name="controlSystem"> 语音控制</label>
+                                <label class="checkbox-item"><input type="checkbox" name="controlSystem"> 场景自动化</label>
+                            </div>
+                        </td></tr>
+                        <tr><td class="label">智能设备</td><td>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox" name="smartDevices"> 智能门锁</label>
+                                <label class="checkbox-item"><input type="checkbox" name="smartDevices"> 智能窗帘</label>
+                                <label class="checkbox-item"><input type="checkbox" name="smartDevices"> 智能照明</label>
+                                <label class="checkbox-item"><input type="checkbox" name="smartDevices"> 智能温控</label>
+                                <label class="checkbox-item"><input type="checkbox" name="smartDevices"> 安防监控</label>
+                            </div>
+                        </td></tr>
+                        <tr><td class="label">备注说明</td><td><textarea placeholder="请填写智能化系统的其他备注说明"></textarea></td></tr>
+                    </tbody>
+                </table>
+                
+                <div class="subsection">
+                    <div class="subsection-title">暖通系统 / HVAC System</div>
+                    <table>
+                        <tbody>
+                            <tr><td class="label">暖通系统</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="hvacSystem"> 中央空调</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="hvacSystem"> 地暖</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="hvacSystem"> 风机盘管</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="hvacSystem"> 传统空调</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">新风系统</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="freshAir"> 全屋新风</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="freshAir"> 局部新风</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="freshAir"> 不需要</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">水处理系统</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="waterTreatment"> 前置过滤</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="waterTreatment"> 中央净水</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="waterTreatment"> 软水系统</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="waterTreatment"> 直饮机</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">热水系统</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="hotWater"> 零冷水系统</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="hotWater"> 燃气热水器</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="hotWater"> 空气能</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="hotWater"> 太阳能</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">备注说明</td><td><textarea placeholder="请填写暖通系统的其他备注说明"></textarea></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">06 调查分析与细节偏好 / Investigation and Analysis</div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">调查分析 / Investigation Analysis</div>
+                    <p style="margin-bottom: 10px; font-size: 12px;">对于室内设计和居住要求,你最注重的是(只选3条):</p>
+                    <div style="margin-bottom: 10px; font-size: 12px;">
+                        <label class="checkbox-item" style="display: block; margin-bottom: 6px;"><input type="checkbox" name="priorities"> 环保性能,人体工程,人性化设计</label>
+                        <label class="checkbox-item" style="display: block; margin-bottom: 6px;"><input type="checkbox" name="priorities"> 施工管理,现场整洁,服务周到,材料质量</label>
+                        <label class="checkbox-item" style="display: block; margin-bottom: 6px;"><input type="checkbox" name="priorities"> 预算和成本造价是最重要的</label>
+                        <label class="checkbox-item" style="display: block; margin-bottom: 6px;"><input type="checkbox" name="priorities"> 对于设计我希望我家更独立特行,与众不同</label>
+                        <label class="checkbox-item" style="display: block; margin-bottom: 6px;"><input type="checkbox" name="priorities"> 全程委托和设计,也不希望在施工过程费心太多,只看结果</label>
+                        <label class="checkbox-item" style="display: block; margin-bottom: 6px;"><input type="checkbox" name="priorities"> 我希望我家设计的东西好看耐用,不管是质量和风格上,都能经得起时间的考验,十年后依然不落伍</label>
+                    </div>
+                    <p style="font-size: 12px;">您家里或单位自身接触的最近一次设计和装修是? 
+                        <label class="checkbox-item"><input type="checkbox" name="lastRenovation"> 三年内</label>
+                        <label class="checkbox-item"><input type="checkbox" name="lastRenovation"> 五年前</label>
+                        <label class="checkbox-item"><input type="checkbox" name="lastRenovation"> 十年前</label>
+                    </p>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">灯光与氛围偏好 / Lighting & Atmosphere</div>
+                    <table>
+                        <tbody>
+                            <tr><td class="label">色温偏好</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="lightingTemp"> 暖光</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="lightingTemp"> 中性光</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="lightingTemp"> 冷光</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="lightingTemp"> 可调光</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">场景需求</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="lightingScene"> 影院模式</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="lightingScene"> 阅读模式</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="lightingScene"> 派对模式</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="lightingScene"> 起夜模式</label>
+                                </div>
+                            </td></tr>
+                            <tr><td class="label">专业灯光设计</td><td>
+                                <div class="checkbox-group">
+                                    <label class="checkbox-item"><input type="checkbox" name="lightingDesign"> 不太了解</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="lightingDesign"> 期望有专业灯光设计</label>
+                                    <label class="checkbox-item"><input type="checkbox" name="lightingDesign"> 无主灯设计</label>
+                                </div>
+                            </td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="subsection">
+                    <div class="subsection-title">个人特殊爱好与偏好</div>
+                    <table>
+                        <tbody>
+                            <tr><td class="label">个人特殊爱好</td><td><textarea placeholder="请填写您的个人特殊爱好"></textarea></td></tr>
+                            <tr><td class="label">最喜欢的市场设计元素</td><td><input type="text" placeholder="如:原木色、极简线条等"></td></tr>
+                            <tr><td class="label">最反感的</td><td><input type="text" placeholder="如:复杂花纹、深色系等"></td></tr>
+                            <tr><td class="label">最不希望在我家出现的东西是</td><td><input type="text" placeholder="如:假花、塑料材质等"></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">07 预算优先级与补充</div>
+                <table>
+                    <tbody>
+                        <tr><td class="label">预算控制</td><td>
+                            <div class="checkbox-group">
+                                <label class="checkbox-item"><input type="checkbox" name="budgetControl"> 严格控制在预算内</label>
+                                <label class="checkbox-item"><input type="checkbox" name="budgetControl"> 适当超支5-10%</label>
+                                <label class="checkbox-item"><input type="checkbox" name="budgetControl"> 遇到喜欢的设计可以超支</label>
+                            </div>
+                        </td></tr>
+                        <tr><td class="label">优先投入空间</td><td>最愿意投入的三个空间(按优先级排序):<br><br>1. <input type="text" style="width:100px"> 2. <input type="text" style="width:100px"> 3. <input type="text" style="width:100px"></td></tr>
+                    </tbody>
+                </table>
+                
+                <div class="subsection">
+                    <div class="subsection-title">其他补充</div>
+                    <table>
+                        <tbody>
+                            <tr><td class="label">参考图片</td><td>可提供喜欢的风格案例、材质参考或手绘草图(可另附页)</td></tr>
+                            <tr><td class="label">避免元素</td><td><textarea placeholder="请填写希望在装修中避免出现的元素"></textarea></td></tr>
+                            <tr><td class="label">生活习惯补充</td><td><textarea placeholder="请补充说明您的生活习惯"></textarea></td></tr>
+                            <tr><td class="label">其他备注</td><td><textarea placeholder="请填写其他需要说明的事项"></textarea></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="thank-you">
+                <div class="main">感谢您的耐心填写!</div>
+                <div>我们将根据您的需求,为您打造独一无二的理想之家</div>
+            </div>
+            
+            <div class="signature">
+                <table class="signature-table">
+                    <tbody>
+                        <tr>
+                            <td><span class="label">客户签字:</span>________________________</td>
+                            <td><span class="label">设计师签字:</span>________________________</td>
+                        </tr>
+                        <tr>
+                            <td><span class="label">日期:</span>________________________</td>
+                            <td><span class="label">日期:</span>________________________</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </form>
+    </div>
+    
+    <div class="bottom-actions">
+        <button class="btn btn-warning" onclick="clearForm()">清空填写</button>
+        <button class="btn btn-success" onclick="saveForm()">保存进度</button>
+        <button class="btn btn-primary" onclick="shareFilledForm()">生成分享链接</button>
+        <button class="btn btn-primary" onclick="exportPDF()" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">导出PDF</button>
+        <button class="btn btn-primary" onclick="exportWord()" style="background: linear-gradient(135deg, #2b5876 0%, #4e4376 100%);">导出Word</button>
+    </div>
+    
+    <script>
+        // 兼容性检查和错误处理
+        (function() {
+            console.log('页面加载开始...');
+            
+            // 检查localStorage支持
+            try {
+                localStorage.setItem('test', 'test');
+                localStorage.removeItem('test');
+            } catch (e) {
+                console.warn('localStorage不可用，将禁用自动保存功能');
+                window.localStorage = null;
+            }
+            
+            // 页面加载完成提示
+            window.addEventListener('load', function() {
+                console.log('页面加载完成');
+                try {
+                    // 优先加载分享的数据
+                    const hasSharedData = loadSharedData();
+                    
+                    // 如果没有分享数据，则加载本地保存的数据
+                    if (!hasSharedData && typeof loadData === 'function') {
+                        loadData();
+                    }
+                } catch (e) {
+                    console.error('数据加载失败:', e);
+                }
+            });
+        })();
+        
+        const form = document.getElementById('surveyForm');
+        const STORAGE_KEY = 'designSurveyData_WeChat';
+        
+        // 实时保存（带错误处理）
+        if (form) {
+            form.addEventListener('input', function(e) {
+                try {
+                    saveData();
+                } catch (err) {
+                    console.error('保存失败:', err);
+                }
+            });
+            
+            form.addEventListener('change', function(e) {
+                if (e.target.type === 'checkbox') {
+                    try {
+                        saveData();
+                    } catch (err) {
+                        console.error('保存失败:', err);
+                    }
+                }
+            });
+        }
+        
+        function saveData() {
+            if (!window.localStorage) return;
+            
+            try {
+                const formData = new FormData(form);
+                const data = {};
+                
+                // 保存文本输入
+                form.querySelectorAll('input[type="text"], textarea').forEach(input => {
+                    data[input.placeholder || 'input_' + Math.random()] = input.value;
+                });
+                
+                // 保存复选框
+                form.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                    const name = checkbox.name;
+                    if (!data[name]) {
+                        data[name] = [];
+                    }
+                    if (checkbox.checked) {
+                        const label = checkbox.parentElement.textContent.trim();
+                        data[name].push(label);
+                    }
+                });
+                
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                console.log('数据已保存');
+            } catch (e) {
+                console.error('保存数据失败:', e);
+            }
+        }
+        
+        function loadData() {
+            if (!window.localStorage) return;
+            
+            try {
+                const savedData = localStorage.getItem(STORAGE_KEY);
+                if (!savedData) return;
+                
+                const data = JSON.parse(savedData);
+                
+                // 恢复复选框
+                form.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                    if (data[checkbox.name] && Array.isArray(data[checkbox.name])) {
+                        const label = checkbox.parentElement.textContent.trim();
+                        checkbox.checked = data[checkbox.name].includes(label);
+                    }
+                });
+                
+                // 恢复文本输入
+                form.querySelectorAll('input[type="text"], textarea').forEach(input => {
+                    const placeholder = input.placeholder;
+                    Object.keys(data).forEach(key => {
+                        if (key === placeholder || key.includes('input_')) {
+                            if (typeof data[key] === 'string' && input.value === '') {
+                                input.value = data[key];
+                            }
+                        }
+                    });
+                });
+                
+                console.log('数据已恢复');
+            } catch (e) {
+                console.error('加载数据失败:', e);
+            }
+        }
+        
+        function clearForm() {
+            if (confirm('确定要清空所有填写的内容吗?此操作无法撤销。')) {
+                form.reset();
+                if (window.localStorage) {
+                    localStorage.removeItem(STORAGE_KEY);
+                }
+                showToast('表单已清空!');
+            }
+        }
+        
+        function saveForm() {
+            saveData();
+            showToast('保存成功!');
+        }
+        
+        function exportPDF() {
+            saveData();
+            
+            // 显示导出选项
+            const options = `
+                <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9998; display: flex; align-items: center; justify-content: center;" id="exportModal">
+                    <div style="background: white; padding: 20px; border-radius: 10px; max-width: 90%; width: 300px; text-align: center;">
+                        <h3 style="margin-bottom: 15px; color: #333;">选择导出方式</h3>
+                        <div style="display: flex; flex-direction: column; gap: 10px;">
+                            <button onclick="tryPrintPDF()" style="padding: 12px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer;">方式1: 浏览器打印</button>
+                            <button onclick="generateTextFile()" style="padding: 12px; background: #11998e; color: white; border: none; border-radius: 5px; cursor: pointer;">方式2: 导出文本文件</button>
+                            <button onclick="copyToClipboard()" style="padding: 12px; background: #f093fb; color: white; border: none; border-radius: 5px; cursor: pointer;">方式3: 复制文本内容</button>
+                            <button onclick="closeModal()" style="padding: 12px; background: #e74c3c; color: white; border: none; border-radius: 5px; cursor: pointer; margin-top: 10px;">取消</button>
+                        </div>
+                        <p style="font-size: 11px; color: #7f8c8d; margin-top: 15px; line-height: 1.4;">
+                            提示：微信浏览器限制较多，建议使用"导出文本文件"或"复制文本内容"功能
+                        </p>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', options);
+        }
+        
+        function tryPrintPDF() {
+            closeModal();
+            // 使用浏览器的原生打印功能
+            if (window.print) {
+                window.print();
+            } else {
+                alert('您的浏览器不支持打印功能，请尝试使用浏览器菜单中的打印选项。');
+            }
+        }
+        
+        function generateTextFile() {
+            closeModal();
+            saveData();
+            
+            try {
+                // 生成格式化的文本内容
+                let content = "住宅装修设计需求调查表\n";
+                content += "========================================\n\n";
+                content += "填写时间: " + new Date().toLocaleString('zh-CN') + "\n\n";
+                
+                // 收集所有填写的数据
+                const data = collectFormData();
+                
+                // 格式化输出
+                for (const [key, value] of Object.entries(data)) {
+                    if (value && value !== "") {
+                        content += key + ": " + value + "\n";
+                    }
+                }
+                
+                content += "\n========================================\n";
+                content += "感谢您的填写！\n";
+                
+                // 创建下载链接
+                const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = '装修设计需求调查表_' + new Date().toISOString().slice(0,10) + '.txt';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                
+                showToast('文本文件已下载!');
+                
+            } catch (e) {
+                console.error('生成文本文件失败:', e);
+                // 如果下载失败，显示内容供复制
+                showContentForCopy();
+            }
+        }
+        
+        function copyToClipboard() {
+            closeModal();
+            saveData();
+            
+            try {
+                // 生成格式化的文本内容
+                let content = "住宅装修设计需求调查表\n";
+                content += "========================================\n\n";
+                content += "填写时间: " + new Date().toLocaleString('zh-CN') + "\n\n";
+                
+                // 收集所有填写的数据
+                const data = collectFormData();
+                
+                // 格式化输出
+                for (const [key, value] of Object.entries(data)) {
+                    if (value && value !== "") {
+                        content += key + ": " + value + "\n";
+                    }
+                }
+                
+                content += "\n========================================\n";
+                content += "感谢您的填写！\n";
+                
+                // 尝试复制到剪贴板
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(content).then(() => {
+                        showToast('内容已复制到剪贴板!');
+                    }).catch(() => {
+                        showContentForCopy();
+                    });
+                } else {
+                    // 降级方案：显示内容供手动复制
+                    showContentForCopy(content);
+                }
+                
+            } catch (e) {
+                console.error('复制失败:', e);
+                showContentForCopy();
+            }
+        }
+        
+        function showContentForCopy(content) {
+            if (!content) {
+                const data = collectFormData();
+                content = "住宅装修设计需求调查表\n";
+                content += "========================================\n\n";
+                content += "填写时间: " + new Date().toLocaleString('zh-CN') + "\n\n";
+                for (const [key, value] of Object.entries(data)) {
+                    if (value && value !== "") {
+                        content += key + ": " + value + "\n";
+                    }
+                }
+                content += "\n========================================\n";
+                content += "感谢您的填写！\n";
+            }
+            
+            // 创建一个模态框显示内容
+            const modal = `
+                <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9998; display: flex; align-items: center; justify-content: center;" id="copyModal">
+                    <div style="background: white; padding: 20px; border-radius: 10px; max-width: 90%; width: 350px; max-height: 80vh; overflow: auto;">
+                        <h3 style="margin-bottom: 15px; color: #333;">调查表内容</h3>
+                        <textarea readonly style="width: 100%; height: 300px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 12px; resize: none;" id="contentToCopy">${content}</textarea>
+                        <div style="display: flex; gap: 10px; margin-top: 15px;">
+                            <button onclick="copyContent()" style="flex: 1; padding: 12px; background: #11998e; color: white; border: none; border-radius: 5px; cursor: pointer;">复制内容</button>
+                            <button onclick="closeCopyModal()" style="flex: 1; padding: 12px; background: #e74c3c; color: white; border: none; border-radius: 5px; cursor: pointer;">关闭</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', modal);
+            
+            // 自动选中文本
+            setTimeout(() => {
+                const textarea = document.getElementById('contentToCopy');
+                if (textarea) {
+                    textarea.select();
+                }
+            }, 100);
+        }
+        
+        function copyContent() {
+            const textarea = document.getElementById('contentToCopy');
+            if (textarea && textarea.select) {
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('内容已复制!');
+                } catch (e) {
+                    alert('请手动长按文本框选择复制');
+                }
+            }
+        }
+        
+        function closeCopyModal() {
+            const modal = document.getElementById('copyModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+        
+        function collectFormData() {
+            const data = {};
+            
+            // 收集文本输入
+            const textInputs = form.querySelectorAll('input[type="text"], textarea');
+            textInputs.forEach((input, index) => {
+                const label = findInputLabel(input);
+                if (input.value && input.value.trim() !== "") {
+                    const key = label || `输入项${index + 1}`;
+                    data[key] = input.value.trim();
+                }
+            });
+            
+            // 收集复选框
+            const checkboxGroups = {};
+            form.querySelectorAll('input[type="checkbox"]:checked').forEach(checkbox => {
+                const name = checkbox.name;
+                if (!checkboxGroups[name]) {
+                    checkboxGroups[name] = [];
+                }
+                const label = checkbox.parentElement.textContent.trim();
+                checkboxGroups[name].push(label);
+            });
+            
+            // 将复选框数据添加到结果中
+            for (const [name, values] of Object.entries(checkboxGroups)) {
+                if (values.length > 0) {
+                    data[name] = values.join(', ');
+                }
+            }
+            
+            return data;
+        }
+        
+        function findInputLabel(input) {
+            // 尝试找到对应的标签
+            const parentTd = input.closest('td');
+            if (parentTd) {
+                const row = parentTd.closest('tr');
+                if (row) {
+                    const labelCell = row.querySelector('.label');
+                    if (labelCell) {
+                        return labelCell.textContent.replace('*', '').trim();
+                    }
+                }
+            }
+            
+            // 检查placeholder
+            if (input.placeholder) {
+                return input.placeholder;
+            }
+            
+            return null;
+        }
+        
+        function closeModal() {
+            const modal = document.getElementById('exportModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+        
+        function shareFilledForm() {
+            saveData();
+            
+            try {
+                // 收集表单数据
+                const data = collectFormData();
+                
+                // 将数据编码为Base64
+                const jsonData = JSON.stringify(data);
+                const encodedData = btoa(encodeURIComponent(jsonData));
+                
+                // 生成带参数的URL
+                const currentUrl = window.location.href.split('?')[0]; // 移除现有参数
+                const shareUrl = currentUrl + '?data=' + encodedData;
+                
+                // 创建分享界面
+                const shareModal = `
+                    <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); z-index: 9998; display: flex; align-items: center; justify-content: center;" id="shareModal">
+                        <div style="background: white; padding: 25px; border-radius: 12px; max-width: 90%; width: 400px; max-height: 90vh; overflow: auto;">
+                            <h3 style="margin-bottom: 15px; color: #333; text-align: center;">🔗 分享填写内容</h3>
+                            
+                            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+                                <p style="font-size: 12px; color: #666; margin-bottom: 8px;">分享链接（点击复制）：</p>
+                                <textarea readonly onclick="this.select()" style="width: 100%; height: 80px; padding: 8px; border: 1px solid #ddd; border-radius: 5px; font-size: 11px; resize: none;" id="shareUrl">${shareUrl}</textarea>
+                            </div>
+                            
+                            <div style="display: flex; flex-direction: column; gap: 10px;">
+                                <button onclick="copyShareUrl()" style="padding: 12px; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px;">📋 复制链接</button>
+                                <button onclick="generateQRCode()" style="padding: 12px; background: #11998e; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px;">📱 生成二维码</button>
+                                <button onclick="closeShareModal()" style="padding: 12px; background: #e74c3c; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; margin-top: 10px;">关闭</button>
+                            </div>
+                            
+                            <div style="margin-top: 15px; padding: 12px; background: #fff3cd; border-radius: 6px; border-left: 4px solid #ffc107;">
+                                <p style="font-size: 11px; color: #856404; margin: 0; line-height: 1.5;">
+                                    💡 <strong>使用说明：</strong><br>
+                                    1. 复制链接后发送给设计师<br>
+                                    2. 设计师打开链接可查看填写内容<br>
+                                    3. 链接有效期为永久<br>
+                                    4. 建议同时导出Word/PDF作为备份
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.body.insertAdjacentHTML('beforeend', shareModal);
+                
+                // 自动选中文本
+                setTimeout(() => {
+                    const textarea = document.getElementById('shareUrl');
+                    if (textarea) {
+                        textarea.select();
+                    }
+                }, 100);
+                
+                showToast('分享链接已生成!');
+                
+            } catch (e) {
+                console.error('生成分享链接失败:', e);
+                alert('生成分享链接失败，请使用"导出Word"功能代替');
+            }
+        }
+        
+        function copyShareUrl() {
+            const textarea = document.getElementById('shareUrl');
+            if (textarea && textarea.select) {
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('链接已复制到剪贴板!');
+                } catch (e) {
+                    // 降级方案
+                    textarea.select();
+                    document.execCommand('copy');
+                    showToast('请手动复制链接');
+                }
+            }
+        }
+        
+        function generateQRCode() {
+            const textarea = document.getElementById('shareUrl');
+            if (!textarea) return;
+            
+            const url = textarea.value;
+            
+            // 使用在线二维码生成服务
+            const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(url)}`;
+            
+            // 创建二维码显示界面
+            const qrModal = `
+                <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); z-index: 9999; display: flex; align-items: center; justify-content: center;" id="qrModal">
+                    <div style="background: white; padding: 25px; border-radius: 12px; max-width: 90%; width: 300px; text-align: center;">
+                        <h3 style="margin-bottom: 15px; color: #333;">📱 扫码查看</h3>
+                        <img src="${qrCodeUrl}" alt="二维码" style="max-width: 200px; margin-bottom: 15px;">
+                        <p style="font-size: 12px; color: #666; margin-bottom: 15px;">设计师扫描此二维码可查看填写内容</p>
+                        <button onclick="closeQRModal()" style="padding: 12px 30px; background: #667eea; color: white; border: none; border-radius: 6px; cursor: pointer;">关闭</button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', qrModal);
+        }
+        
+        function closeShareModal() {
+            const modal = document.getElementById('shareModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+        
+        function closeQRModal() {
+            const modal = document.getElementById('qrModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+        
+        function loadSharedData() {
+            try {
+                // 检查URL中是否有分享的数据
+                const urlParams = new URLSearchParams(window.location.search);
+                const sharedData = urlParams.get('data');
+                
+                if (sharedData) {
+                    // 解码数据
+                    const jsonData = decodeURIComponent(atob(sharedData));
+                    const data = JSON.parse(jsonData);
+                    
+                    // 填充表单
+                    fillFormWithData(data);
+                    
+                    // 显示提示
+                    setTimeout(() => {
+                        alert('已加载分享的填写内容！');
+                    }, 500);
+                    
+                    return true;
+                }
+            } catch (e) {
+                console.error('加载分享数据失败:', e);
+            }
+            return false;
+        }
+        
+        function fillFormWithData(data) {
+            try {
+                // 填充文本输入和文本域
+                const textInputs = form.querySelectorAll('input[type="text"], textarea');
+                textInputs.forEach(input => {
+                    const label = findInputLabel(input);
+                    if (label && data[label]) {
+                        input.value = data[label];
+                    } else if (input.placeholder && data[input.placeholder]) {
+                        input.value = data[input.placeholder];
+                    }
+                });
+                
+                // 填充复选框
+                form.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                    const name = checkbox.name;
+                    if (name && data[name]) {
+                        const label = checkbox.parentElement.textContent.trim();
+                        const values = Array.isArray(data[name]) ? data[name] : data[name].split(', ');
+                        checkbox.checked = values.includes(label);
+                    }
+                });
+                
+                // 保存到本地存储
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                
+                console.log('表单数据已填充');
+            } catch (e) {
+                console.error('填充表单数据失败:', e);
+            }
+        }
+            saveData();
+            
+            try {
+                // 收集表单数据
+                const data = collectFormData();
+                
+                // 生成HTML内容（Word可以识别）
+                let htmlContent = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' 
+                      xmlns:w='urn:schemas-microsoft-com:office:word'
+                      xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset="utf-8">
+                    <title>住宅装修设计需求调查表</title>
+                    <style>
+                        body { font-family: 'Microsoft YaHei', Arial, sans-serif; font-size: 14px; line-height: 1.6; }
+                        .header { text-align: center; color: #333; margin-bottom: 20px; }
+                        .header h1 { font-size: 18px; margin-bottom: 10px; }
+                        .section { margin-bottom: 20px; }
+                        .section-title { font-size: 16px; font-weight: bold; color: #667eea; margin-bottom: 10px; border-bottom: 2px solid #667eea; padding-bottom: 5px; }
+                        .item { margin-bottom: 8px; }
+                        .item-label { font-weight: bold; color: #333; }
+                        .item-value { color: #666; }
+                        .footer { text-align: center; margin-top: 30px; color: #999; font-size: 12px; }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h1>住宅装修设计需求调查表</h1>
+                        <p>填写时间: ${new Date().toLocaleString('zh-CN')}</p>
+                    </div>
+                `;
+                
+                // 添加填写的内容
+                let currentSection = '';
+                for (const [key, value] of Object.entries(data)) {
+                    if (value && value !== "") {
+                        htmlContent += `
+                        <div class="item">
+                            <span class="item-label">${key}:</span>
+                            <span class="item-value">${value}</span>
+                        </div>`;
+                    }
+                }
+                
+                htmlContent += `
+                    <div class="footer">
+                        <p>========================================</p>
+                        <p>感谢您的填写！我们将根据您的需求为您打造理想的家居空间。</p>
+                    </div>
+                </body>
+                </html>`;
+                
+                // 创建Blob对象
+                const blob = new Blob(['\ufeff', htmlContent], {
+                    type: 'application/msword'
+                });
+                
+                // 创建下载链接
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = '装修设计需求调查表_' + new Date().toISOString().slice(0,10) + '.doc';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                
+                showToast('Word文件已下载!');
+                
+            } catch (e) {
+                console.error('导出Word失败:', e);
+                alert('导出Word失败，请尝试使用"导出文本文件"功能');
+                // 降级到文本导出
+                generateTextFile();
+            }
+        }
+        
+        function showToast(message) {
+            try {
+                const toast = document.createElement('div');
+                toast.style.cssText = `
+                    position: fixed;
+                    top: 50%;
+                    left: 50%;
+                    transform: translate(-50%, -50%);
+                    background: rgba(0, 0, 0, 0.8);
+                    color: white;
+                    padding: 15px 25px;
+                    border-radius: 8px;
+                    z-index: 9999;
+                    font-size: 15px;
+                `;
+                toast.textContent = message;
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.remove();
+                }, 2000);
+            } catch (e) {
+                console.error('显示提示失败:', e);
+                alert(message);
+            }
+        }
+    </script>
+</body>
+</html>
